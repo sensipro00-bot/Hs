@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS Topup | পেমেন্ট</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:#f1f6fd;color:#4a5a78;line-height:1.6}
+main{max-width:440px;margin:auto;padding:16px 16px 100px;text-align:center}
+.card{background:#fff;border-radius:14px;padding:12px 18px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between}
+button,input{font:inherit;border:0;border-radius:10px;padding:12px}
+.ic{background:none;font-size:1.4rem;padding:0 6px;color:#6c7f9c}
+.logo{width:110px;height:110px;border-radius:50%;background:#fff;object-fit:contain;margin:20px auto 6px;display:block}
+.bar{background:#004db8;color:#fff;border-radius:10px;padding:12px;margin:22px 0}
+.m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m button{background:#fff;color:var(--c);font-weight:700;height:76px;border:2px solid #dbe5f4}
+.m button[aria-pressed=true]{border-color:var(--c)}
+.name{color:var(--c);font-weight:700;font-size:1.6rem}
+.amt{text-align:left;font-weight:700;font-size:1.3rem}
+.box{background:var(--c);color:#fff;border-radius:14px;padding:18px;text-align:left}
+.box h3{text-align:center}
+.box input{width:100%;margin:10px 0}
+.box li{margin:8px 0 8px 18px}
+.box b{color:#ffe14d}
+.box button{padding:2px 10px;background:#fff;color:var(--c)}
+.big{position:fixed;left:0;right:0;bottom:0;width:100%;border-radius:26px 26px 0 0;background:#d6e8ff;color:#0857c9;font-weight:700;font-size:1.25rem;padding:24px}
+[hidden]{display:none!important}
+body{font-family:'Hind Siliguri',system-ui,sans-serif;background:#f1f6fd radial-gradient(#e2ecfa 2px,transparent 3px) 0 0/28px 28px}
+.card{box-shadow:0 2px 10px #0a3c8c0d;background:#fbfdff}
+.ic{font-size:1.7rem}
+.logo{border:1px solid #dbe5f4}
+.m button{height:72px;border-width:1px;border-radius:8px}
+.name{height:76px;display:flex;align-items:center;justify-content:center}
+.name img{max-height:52px;max-width:60%}
+.shop{display:flex;align-items:center;gap:14px;text-align:left;font-weight:700}
+.shop img{width:48px;height:48px;border-radius:50%;object-fit:contain;border:1px solid #dbe5f4}
+.box{border-radius:10px;padding:18px 14px}
+.box h3{font-size:1.1rem}
+.box input{border:2px solid #fff;border-radius:8px;background:#fff;color:#14233b}
+.box ul{list-style:disc}
+.box li{margin:0 0 0 18px;padding:12px 0;border-bottom:1px solid #ffffff33;font-size:.95rem}
+.box button{background:#00000040;color:#fff;font-weight:700;padding:4px 12px;border-radius:6px}
+#s2 .big{background:var(--c);color:#fff;filter:brightness(.82);border-radius:14px 14px 0 0;padding:18px}
+#s3{margin-top:28vh;padding:30px 20px;box-shadow:0 8px 30px #0a3c8c1f}
+.cross{width:60px;height:60px;margin:auto;border-radius:50%;background:#fdecec;color:#d92d20;font-size:1.8rem;line-height:60px}
+#s3 a{display:block;margin-top:18px;background:#004db8;color:#fff;border-radius:8px;padding:12px;text-decoration:none;font-weight:700}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<main>
+<section id="s1">
+  <div class="card top"><a href="/" class="ic" aria-label="হোম">⌂</a><button type="button" class="ic" id="x1" aria-label="বাতিল">✕</button></div>
+  <img class="logo" src="Main logo.jpg" alt="HS Topup"><h2>HS Topup</h2>
+  <div class="bar">মোবাইল ব্যাংকিং</div>
+  <div class="m" id="m"></div>
+  <button type="button" class="big" id="pay">পে করুন</button>
+</section>
+<form id="s2" hidden>
+  <div class="card top"><button type="button" class="ic" id="back" aria-label="ফিরে যান">‹</button><button type="button" class="ic" id="x" aria-label="বাতিল">✕</button></div>
+  <div class="card name" id="name"></div>
+  <div class="card shop"><img src="Main logo.jpg" alt=""><span>HS Topup</span></div>
+  <div class="card amt">৳ <span id="show"></span></div>
+  <div class="box">
+    <h3>ট্রানজেকশন আইডি দিন</h3>
+    <input id="trx" pattern="[A-Za-z0-9]{6,20}" required placeholder="ট্রানজেকশন আইডি" aria-label="ট্রানজেকশন আইডি">
+    <ul>
+      <li id="how"></li>
+      <li><b>Send Money</b>-এ ক্লিক করুন।</li>
+      <li>এই নম্বরে টাকা পাঠান: <b id="num"></b> <button type="button" id="copy">কপি</button></li>
+      <li>টাকার পরিমাণ: <b id="total"></b></li>
+      <li id="pin"></li>
+      <li>টাকা পাঠান এবং ট্রানজেকশন আইডি কপি করুন।</li>
+      <li>ট্রানজেকশন আইডি লিখে <b>ভেরিফাই</b> চাপুন।</li>
+    </ul>
+  </div>
+  <p id="msg" role="status"></p>
+  <button class="big">ভেরিফাই</button>
+</form>
+<section id="s3" class="card" hidden><div class="cross">✕</div><h2>পেমেন্ট বাতিল</h2><p>আপনি এই পেমেন্টটি বাতিল করেছেন।</p><a href="/">ওয়েবসাইটে ফিরে যান</a></section>
+</main>
+<script>
+// এখানে আপনার নম্বর ও Telegram ইউজারনেম বসান
+var TELEGRAM='';
+var PAY={
+ 'বিকাশ':{num:'',type:'Send Money',code:'*247#',c:'#d12d6b'},
+ 'নগদ':{num:'',type:'Send Money',code:'*167#',c:'#d9541e'},
+ 'রকেট':{num:'',type:'Send Money',code:'*322#',c:'#7a2f8f'}
+};
+var cur='',$=function(i){return document.getElementById(i)};
+function page(n){['s1','s2','s3'].forEach(function(s,i){$(s).hidden=i!==n-1});scrollTo(0,0)}
+Object.keys(PAY).forEach(function(n){
+  var b=document.createElement('button');b.type='button';b.textContent=n;
+  b.style.setProperty('--c',PAY[n].c);b.setAttribute('aria-pressed','false');
+  b.onclick=function(){cur=n;[].forEach.call($('m').children,function(x){x.setAttribute('aria-pressed',x===b)})};
+  $('m').appendChild(b);
+  var im=new Image();im.alt=n;im.style.cssText='max-width:100%;max-height:44px';
+  im.onload=function(){b.textContent='';b.appendChild(im)};
+  im.src={'বিকাশ':'bkash.png','নগদ':'nagad.png','রকেট':'rocket.png'}[n];
+});
+var q=Number(new URLSearchParams(location.search).get('amount'));
+if(!(q>0))q=0;
+$('show').textContent=$('total').textContent=q;
+$('pay').textContent=q?'পে করুন '+q.toFixed(2):'আগে প্যাকেজ বেছে নিন';
+$('pay').onclick=function(){
+  if(!q){location.href='/';return}
+  if(!cur){alert('আগে বিকাশ, নগদ বা রকেট বেছে নিন');return}
+  var p=PAY[cur];
+  document.body.style.setProperty('--c',p.c);
+  $('name').textContent=cur;
+  var lg=$('m').querySelector('button[aria-pressed=true] img');
+  if(lg){$('name').textContent='';$('name').appendChild(lg.cloneNode())}
+  $('how').textContent=p.code+' ডায়াল করে আপনার '+cur+' মোবাইল মেনুতে যান অথবা '+cur+' অ্যাপ খুলুন।';
+  $('num').textContent=p.num||'যোগ করা হয়নি';
+  $('pin').textContent='নিশ্চিত করতে শুধু '+cur+' অ্যাপ বা '+p.code+' মেনুতে PIN দিন, এই পেজে নয়।';
+  $('msg').textContent='';page(2);
+};
+$('back').onclick=function(){page(1)};
+$('x').onclick=$('x1').onclick=function(){page(3)};
+$('copy').onclick=function(){
+  if(!PAY[cur].num)return;
+  navigator.clipboard.writeText(PAY[cur].num).then(function(){$('msg').textContent='নম্বর কপি হয়েছে'},function(){$('msg').textContent='নম্বরটি হাতে লিখে নিন'});
+};
+$('s2').onsubmit=function(e){
+  e.preventDefault();
+  if(!TELEGRAM||!PAY[cur].num){$('msg').textContent='পেমেন্ট এখনো চালু হয়নি';return}
+  location.href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent('মাধ্যম: '+cur+'\nটাকা: '+q+'\nTrxID: '+$('trx').value);
+};
+</script>
+</body>
+</html>
